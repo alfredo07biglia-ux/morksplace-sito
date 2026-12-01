@@ -9,11 +9,58 @@
     "descrizione_it": "Standards, composizioni originali, improvvisazione e dialoghi. Il primo concerto di Mòrk's Place.",
     "descrizione_en": "Standards, original compositions, improvisation and dialogues. The first concert at Mòrk's Place.",
     "musicisti": [
-      {"nome": "Marco Detto", "strumento_it": "pianoforte", "strumento_en": "piano"}
+      {
+        "nome": "Marco Detto",
+        "strumento_it": "pianoforte",
+        "strumento_en": "piano"
+      }
     ],
     "locandina": "img/concerti/2026-11-27-marco-detto.webp",
     "locandina_piccola": "img/concerti/2026-11-27-marco-detto-600.webp",
     "larghezza": 1200,
     "altezza": 1698
+  },
+  {
+    "data": "2026-12-11",
+    "ora": "21:45",
+    "slug": "massimo-farao-quintet",
+    "artista": "Massimo Faraò Quintet",
+    "formazione_it": "Concerto in esclusiva",
+    "formazione_en": "Exclusive concert",
+    "descrizione_it": "Una serata di grande jazz. Prevendita 30 €, 50 posti: prenota scrivendoci su WhatsApp al 347 451 3225. Ritiro e pagamento al club martedì, mercoledì e giovedì: al ritiro scegli il tuo posto sulla piantina della sala. Per entrare serve la tessera ARCI.",
+    "descrizione_en": "An evening of great jazz. Presale €30, 50 seats: book by messaging us on WhatsApp at +39 347 451 3225. Collect and pay at the club on Tuesday, Wednesday or Thursday: when you collect it, you choose your seat on the room plan. You need an ARCI membership card to enter.",
+    "musicisti": [
+      {
+        "nome": "Massimo Faraò",
+        "strumento_it": "pianoforte",
+        "strumento_en": "piano"
+      },
+      {
+        "nome": "Claudio Chiara",
+        "strumento_it": "sax alto",
+        "strumento_en": "alto sax"
+      },
+      {
+        "nome": "Luca Begonia",
+        "strumento_it": "tromba e trombone",
+        "strumento_en": "trumpet and trombone"
+      },
+      {
+        "nome": "Lenni Scalvini",
+        "strumento_it": "contrabbasso",
+        "strumento_en": "double bass"
+      },
+      {
+        "nome": "Roberto \"Bobo\" Facchinetti",
+        "strumento_it": "batteria",
+        "strumento_en": "drums"
+      }
+    ],
+    "prezzo": 30,
+    "prevendita_dal": "2026-12-01",
+    "locandina": "img/concerti/2026-12-11-massimo-farao-quintet.webp",
+    "locandina_piccola": "img/concerti/2026-12-11-massimo-farao-quintet-600.webp",
+    "larghezza": 1200,
+    "altezza": 1696
   }
 ]

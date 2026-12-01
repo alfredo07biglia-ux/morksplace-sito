@@ -1052,16 +1052,26 @@ footer{background:linear-gradient(180deg,rgba(14,27,42,.55) 0%,rgba(18,48,74,.65
   function secondFriday(y,m){var d=new Date(y,m,1,12);return new Date(y,m,1+((5-d.getDay()+7)%7)+7,12)}
   function isEventDay(d){return iso(d)===iso(secondFriday(d.getFullYear(),d.getMonth()))}
   /* evento confermato: quando c'è, vale lui; altrimenti la data indicativa (secondo venerdì) */
-  var EVENTO={data:'2026-11-27', ora:'21:45', artista:'Marco Detto', tipo:'Piano solo', tipo_en:'solo piano', biglietto_en:'€10', foto:'/img/marco-detto.webp', tel:'347 451 3225', biglietto:'10 €'};
+  /* PROSSIMO CONCERTO: aggiornare qui (descrizione/prenota/bottone/wa sono facoltativi) */
+  var EVENTO={data:'2026-12-11', ora:'21:45', artista:'Massimo Faraò Quintet', tipo:'Concerto in esclusiva', tipo_en:'Exclusive concert',
+    biglietto:'30 €', biglietto_en:'€30', foto:'/img/massimo-farao.webp', tel:'347 451 3225', wa:'347 451 3225',
+    descrizione:'Una serata di grande jazz con Claudio Chiara al sax alto, Luca Begonia a tromba e trombone, Massimo Faraò al pianoforte, Lenni Scalvini al contrabbasso e Roberto "Bobo" Facchinetti alla batteria.',
+    descrizione_en:'An evening of great jazz with Claudio Chiara on alto sax, Luca Begonia on trumpet and trombone, Massimo Faraò on piano, Lenni Scalvini on double bass and Roberto "Bobo" Facchinetti on drums.',
+    prenota_titolo:'Prevendita 30 € · 50 posti', prenota_titolo_en:'Presale €30 · 50 seats',
+    prenota:'Prenota la tua prevendita scrivendoci su WhatsApp {tel}. Ritiro e pagamento al club martedì, mercoledì e giovedì: al ritiro scegli il tuo posto sulla piantina della sala. Per entrare serve la tessera ARCI: se non ce l\'hai, {tessera}.',
+    prenota_en:'Book your presale ticket by messaging us on WhatsApp at {tel}. Collect and pay at the club on Tuesday, Wednesday or Thursday: when you collect it, you choose your seat on the room plan. You need an ARCI membership card to enter: if you don\'t have one, {tessera}.',
+    bottone:'Prenota la prevendita', bottone_en:'Book your presale', prevendita:true,
+    musicisti:['Massimo Faraò','Claudio Chiara','Luca Begonia','Lenni Scalvini','Roberto "Bobo" Facchinetti']};
+  function evWa(){var d=String(EVENTO.wa||'').replace(/\D/g,'');if(!d)return '';if(d.length===10&&d.charAt(0)==='3')d='39'+d;return d}
   function confirmedEvent(){if(!EVENTO.data)return null;var d=pd(EVENTO.data);return d>=today12()?d:null}
   /* dati strutturati del concerto (Google: risultati "eventi"); si aggiornano da soli con EVENTO e spariscono a evento passato */
   (function(){try{if(!confirmedEvent())return;var abs=function(u){return new URL(u,'https://morksplace.it/').href};
-    var ev={'@context':'https://schema.org','@type':'MusicEvent','name':EVENTO.artista+' · '+EVENTO.tipo+" da Mòrk's Place",
-      'description':EVENTO.tipo+' di '+EVENTO.artista+" dal vivo da Mòrk's Place, circolo ARCI jazz & blues a Nizza Monferrato.",
+    var ev={'@context':'https://schema.org','@type':'MusicEvent','name':EVENTO.artista+' · '+L(EVENTO.tipo,EVENTO.tipo_en||EVENTO.tipo)+" · Mòrk's Place",
+      'description':(EVENTO.descrizione&&L(EVENTO.descrizione,EVENTO.descrizione_en||EVENTO.descrizione))||(EVENTO.tipo+' di '+EVENTO.artista+" dal vivo da Mòrk's Place, circolo ARCI jazz & blues a Nizza Monferrato."),
       'startDate':EVENTO.data+'T'+EVENTO.ora+':00+'+(function(){var d=pd(EVENTO.data),y=d.getFullYear(),ls=function(m){var x=new Date(y,m+1,0,12);x.setDate(x.getDate()-x.getDay());return x};return d>=ls(2)&&d<ls(9)?'02:00':'01:00'})(),
       'eventStatus':'https://schema.org/EventScheduled','eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode',
       'location':{'@id':'https://morksplace.it/#locale','@type':'MusicVenue','name':"Mòrk's Place",'address':{'@type':'PostalAddress','streetAddress':'Via Crova 11','postalCode':'14049','addressLocality':'Nizza Monferrato','addressRegion':'AT','addressCountry':'IT'}},
-      'performer':{'@type':'MusicGroup','name':EVENTO.artista},
+      'performer':EVENTO.musicisti?[{'@type':'MusicGroup','name':EVENTO.artista}].concat(EVENTO.musicisti.map(function(n){return {'@type':'Person','name':n}})):{'@type':'MusicGroup','name':EVENTO.artista},
       'organizer':{'@type':'Organization','name':"Mòrk's Place",'url':'https://morksplace.it/'},
       'image':[abs(EVENTO.foto||'/img/og.jpg')],'url':'https://morksplace.it/#evento'};
     var pr=parseFloat(String(EVENTO.biglietto||'').replace(',','.').replace(/[^0-9.]/g,''));
@@ -1087,6 +1097,8 @@ footer{background:linear-gradient(180deg,rgba(14,27,42,.55) 0%,rgba(18,48,74,.65
     var n=parseInt(wPeople.value,10)||1, dd=wDate.value?pd(wDate.value):null;
     var name=wName.value.trim(), card=wCard.value.trim();
     if(dd&&isEvDate(wDate.value)){
+      if(EVENTO.prevendita){if(LANG==='en')return "Hi! I'd like to book "+n+" presale "+(n===1?'ticket':'tickets')+" for the "+EVENTO.artista+" concert at Mòrk's Place, "+longDate(dd)+" at "+fmtTime(EVENTO.ora)+".\n"+"Name: "+(name||'…')+"\nARCI card no.: "+(card||'…')+"\nThank you!";
+        return "Ciao! Vorrei prenotare "+n+(n===1?' prevendita':' prevendite')+" per il concerto di "+EVENTO.artista+" da Mòrk's Place, "+longDate(dd).toLowerCase()+" alle "+EVENTO.ora+".\n"+"Nome: "+(name||'…')+"\nTessera ARCI n°: "+(card||'…')+"\nGrazie!"}
       if(LANG==='en')return "Hi! I'd like to book a table for "+EVENTO.artista+"'s concert at Mòrk's Place, "+longDate(dd)+" at "+fmtTime(EVENTO.ora)+", for "+n+(n===1?' person':' people')+".\n"+"Name: "+(name||'…')+"\nARCI card no.: "+(card||'…')+"\nThank you!";
       return "Ciao! Vorrei prenotare un tavolo per il concerto di "+EVENTO.artista+" da Mòrk's Place, "+longDate(dd).toLowerCase()+" alle "+EVENTO.ora+", per "+n+(n===1?' persona':' persone')+".\n"+"Nome: "+(name||'…')+"\nTessera ARCI n°: "+(card||'…')+"\nGrazie!";
     }
@@ -1117,7 +1129,7 @@ footer{background:linear-gradient(180deg,rgba(14,27,42,.55) 0%,rgba(18,48,74,.65
     wPrev.innerHTML='<b>'+L('Messaggio che invierai','The message you\'ll send')+'</b><br>'+esc(m).replace(/\n/g,'<br>');
     if(!ok){wBtn.href='#prenota';wBtn.removeAttribute('target');wBtn.setAttribute('aria-disabled','true');wBtn.classList.add('is-off')}
     else{wBtn.removeAttribute('aria-disabled');wBtn.classList.remove('is-off');wBtn.setAttribute('target','_blank')}
-    if(hasWa){if(ok)wBtn.href='https://wa.me/'+waNumber()+'?text='+encodeURIComponent(m);$('#wBtnTxt').textContent=L('Scrivici su WhatsApp','Message us on WhatsApp')}
+    if(hasWa){if(ok)wBtn.href='https://wa.me/'+((isEvDate(wDate.value)&&evWa())||waNumber())+'?text='+encodeURIComponent(m);$('#wBtnTxt').textContent=L('Scrivici su WhatsApp','Message us on WhatsApp')}
     else{if(ok){wBtn.href='tel:'+TEL_LOCALE;wBtn.removeAttribute('target')}$('#wBtnTxt').textContent=L('Chiama per prenotare','Call to book')}
     showErr(miss);
   }
@@ -1167,9 +1179,11 @@ footer{background:linear-gradient(180deg,rgba(14,27,42,.55) 0%,rgba(18,48,74,.65
     $('#evDate').textContent=confirmedEvent()?label+L(', ore ',', ')+fmtTime(EVENTO.ora):label+L(' (data indicativa)',' (indicative date)');
     if(!confirmedEvent())$('#evLead').textContent=L('Musica dal vivo un venerdì al mese: la data qui sopra è indicativa, quella confermata la trovi sul canale WhatsApp. Ingresso con la tessera ARCI.','Live music one Friday a month: the date above is indicative, the confirmed one is posted on our WhatsApp channel. Entry with an ARCI membership card.');
     if(confirmedEvent()){
-      $('#evLead').textContent=LANG==='en'?EVENTO.artista+', '+EVENTO.tipo_en+': standards, original compositions and improvisation. Ticket '+EVENTO.biglietto_en+', members only (ARCI card).':EVENTO.artista+', '+EVENTO.tipo.toLowerCase()+': standard, composizioni originali e improvvisazione. Biglietto '+EVENTO.biglietto+', ingresso riservato ai soci ARCI.';
-      setTimeout(function(){var h=$('#evHow');if(h&&!h.querySelector('.ev-book')){var a=document.createElement('a');a.className='btn metal ev-book';a.href='#prenota';a.style.marginTop='14px';a.innerHTML='<span class="lm-label">'+L('Prenota per il concerto','Book for the concert')+'</span>';a.addEventListener('click',function(){var ce=confirmedEvent();if(ce){wDate.value=iso(ce);syncWa()}});h.appendChild(a)}},0);
-      $('#evHow').innerHTML=LANG==='en'?'<strong>Limited seats: book your table</strong><p>Call or message <a href="tel:+39'+EVENTO.tel.replace(/\s/g,'')+'" style="color:var(--text);text-underline-offset:4px">'+esc(EVENTO.tel)+'</a>. You need an ARCI membership card to enter: if you don\'t have one, <a href="#tessera" style="color:var(--text);text-underline-offset:4px">request it here</a>.</p>':'<strong>Posti limitati: prenota il tavolo</strong><p>Chiama o scrivi al <a href="tel:+39'+EVENTO.tel.replace(/\s/g,'')+'" style="color:var(--text);text-underline-offset:4px">'+esc(EVENTO.tel)+'</a>. Per entrare serve la tessera ARCI: se non ce l\'hai, <a href="#tessera" style="color:var(--text);text-underline-offset:4px">chiedila qui</a>.</p>';
+      if(EVENTO.descrizione)$('#evLead').textContent=L(EVENTO.descrizione,EVENTO.descrizione_en||EVENTO.descrizione);
+      else $('#evLead').textContent=LANG==='en'?EVENTO.artista+', '+EVENTO.tipo_en+': standards, original compositions and improvisation. Ticket '+EVENTO.biglietto_en+', members only (ARCI card).':EVENTO.artista+', '+EVENTO.tipo.toLowerCase()+': standard, composizioni originali e improvvisazione. Biglietto '+EVENTO.biglietto+', ingresso riservato ai soci ARCI.';
+      setTimeout(function(){var h=$('#evHow');if(h&&!h.querySelector('.ev-book')){var a=document.createElement('a');a.className='btn metal ev-book';a.href='#prenota';a.style.marginTop='14px';a.innerHTML='<span class="lm-label">'+L(EVENTO.bottone||'Prenota per il concerto',EVENTO.bottone_en||'Book for the concert')+'</span>';a.addEventListener('click',function(){var ce=confirmedEvent();if(ce){wDate.value=iso(ce);syncWa()}});h.appendChild(a)}},0);
+      if(EVENTO.prenota){var tl='<a href="https://wa.me/'+evWa()+'" target="_blank" rel="noopener" style="color:var(--text);text-underline-offset:4px">'+esc(EVENTO.wa||EVENTO.tel)+'</a>';$('#evHow').innerHTML='<strong>'+esc(L(EVENTO.prenota_titolo,EVENTO.prenota_titolo_en))+'</strong><p>'+esc(L(EVENTO.prenota,EVENTO.prenota_en)).replace('{tel}',tl).replace('{tessera}','<a href="#tessera" style="color:var(--text);text-underline-offset:4px">'+L('chiedila qui','request it here')+'</a>')+'</p>'}
+      else $('#evHow').innerHTML=LANG==='en'?'<strong>Limited seats: book your table</strong><p>Call or message <a href="tel:+39'+EVENTO.tel.replace(/\s/g,'')+'" style="color:var(--text);text-underline-offset:4px">'+esc(EVENTO.tel)+'</a>. You need an ARCI membership card to enter: if you don\'t have one, <a href="#tessera" style="color:var(--text);text-underline-offset:4px">request it here</a>.</p>':'<strong>Posti limitati: prenota il tavolo</strong><p>Chiama o scrivi al <a href="tel:+39'+EVENTO.tel.replace(/\s/g,'')+'" style="color:var(--text);text-underline-offset:4px">'+esc(EVENTO.tel)+'</a>. Per entrare serve la tessera ARCI: se non ce l\'hai, <a href="#tessera" style="color:var(--text);text-underline-offset:4px">chiedila qui</a>.</p>';
     }
     $('#doveEv').textContent=LANG==='en'?(confirmedEvent()?'Next: '+label+', '+fmtTime(EVENTO.ora)+', '+EVENTO.artista:'Indicative date: '+label):(confirmedEvent()?'Il prossimo: ':'Data indicativa: ')+label.toLowerCase()+(confirmedEvent()?', ore '+EVENTO.ora+', '+EVENTO.artista:'');
     var po=mem.poster&&mem.poster.date===iso(ne)?mem.poster:null, box=$('#poster');
