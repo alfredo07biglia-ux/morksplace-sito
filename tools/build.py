@@ -267,6 +267,10 @@ def build_concerts(lang, concerti, today):
     up = sorted([c for c in concerti if c['data'] >= today], key=lambda c: c['data'])
     past = sorted([c for c in concerti if c['data'] < today], key=lambda c: c['data'], reverse=True)
     ld = {'@context': 'https://schema.org', '@graph': [event_ld(c, lang) for c in concerti]}
+    book, book_href = t['book'], t['book_href']
+    if up and up[0].get('prezzo'):  # concerto con prevendita: si prenota dalla sezione evento della home
+        book = 'Prenota la prevendita' if lang == 'it' else 'Book your presale'
+        book_href = t['home'] + '#evento'
     up_html = ('<div class="grid" id="next">%s</div>' % ''.join(card(c, lang) for c in up)) if up else \
         '<div class="grid" id="next"></div><p class="empty" id="none">%s</p>' % e(t['none'])
     page = """<!doctype html>
@@ -332,7 +336,7 @@ def build_concerts(lang, concerti, today):
            olang='en' if lang == 'it' else 'it', up=up_html,
            past=''.join(card(c, lang) for c in past), past_t=t['past'], ig=INSTAGRAM, wa=WA_CANALE,
            none_js=json.dumps(t['none'], ensure_ascii=False),
-           title=e(t['title']), desc=e(t['desc']))
+           title=e(t['title']), desc=e(t['desc']), book=e(book), book_href=book_href)
     write(t['path'].strip('/') + '/index.html', page)
 
 
