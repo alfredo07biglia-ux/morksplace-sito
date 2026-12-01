@@ -220,6 +220,20 @@ def tz(d):
     return '+02:00' if last_sunday(3) <= d < last_sunday(10) else '+01:00'
 
 
+def fine(c, d):
+    """Ora di fine: campo 'fine' (HH:MM) se presente, altrimenti inizio + 'durata' minuti (default 150)."""
+    h, m = map(int, c['ora'].split(':'))
+    start = datetime.datetime(d.year, d.month, d.day, h, m)
+    if c.get('fine'):
+        fh, fm = map(int, c['fine'].split(':'))
+        end = datetime.datetime(d.year, d.month, d.day, fh, fm)
+        if end <= start:
+            end += datetime.timedelta(days=1)
+    else:
+        end = start + datetime.timedelta(minutes=c.get('durata', 150))
+    return end.strftime('%Y-%m-%dT%H:%M:00') + tz(d)
+
+
 def event_ld(c, lang):
     d = datetime.date.fromisoformat(c['data'])
     k = 'it' if lang == 'it' else 'en'
@@ -228,6 +242,7 @@ def event_ld(c, lang):
         'name': "%s · %s · Mòrk's Place" % (c['artista'], c['formazione_' + k]),
         'description': c['descrizione_' + k],
         'startDate': '%sT%s:00%s' % (c['data'], c['ora'], tz(d)),
+        'endDate': fine(c, d),
         'eventStatus': 'https://schema.org/EventScheduled',
         'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
         'image': [SITE + '/' + c['locandina']],
