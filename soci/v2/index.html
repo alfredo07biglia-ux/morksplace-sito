@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,follow">
 <title>Entra nel club · Mòrk's Place, Nizza Monferrato</title>
 <meta name="description" content="Mòrk's Place Jazz & Blues House, circolo ARCI in Via Crova 11 a Nizza Monferrato. Diventa socio: la tessera la ritiri la sera stessa.">
-<meta name="theme-color" content="#06090F">
+<meta name="theme-color" content="#0B1424">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="canonical" href="https://morksplace.it/soci/">
@@ -20,9 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/img/soci/sala-720.webp">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-latin-400-normal.woff2" crossorigin>
-<script type="importmap">{"imports":{"three":"/soci/v2/vendor/three.module.min.js"}}</script>
 <style>
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
@@ -65,64 +63,23 @@ section{position:relative;padding:clamp(60px,9vw,120px) 0;scroll-margin-top:0}
 
 <!-- ============ 01 · Entra nel club ============ -->
 <style>
-.hero{min-height:100svh;padding:0;display:grid;isolation:isolate;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hero-bg img,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
-.hero-bg video{opacity:0;transition:opacity 1.2s;transform:scale(1.28);transform-origin:50% 92%}
-.hero-bg video.on{opacity:1}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(120% 70% at 50% 30%,rgba(6,9,15,.55) 0%,rgba(6,9,15,.88) 62%,var(--midnight) 100%),
-  linear-gradient(0deg,var(--midnight) 0%,rgba(6,9,15,0) 40%)}
-.hero-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:calc(18px + var(--safe-t)) var(--g) calc(28px + var(--safe-b));min-height:100svh}
-.hero-logo{display:flex;justify-content:center}
-.hero-logo img{height:30px;width:auto}
-.stage{position:relative;min-height:min(44svh,96vw);display:grid;place-items:center}
-.stage .shadow{position:absolute;left:18%;right:18%;bottom:8%;height:14%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),transparent 70%);filter:blur(10px)}
-.card-host{position:absolute;inset:0}
-.card-host canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .9s}
-.card-host.gl-on canvas{opacity:1}
-.card-host.gl-on .card-flat{opacity:0}
-.card-flat{position:absolute;left:50%;top:50%;height:min(84%,440px);aspect-ratio:53.98/85.6;transform:translate(-50%,-50%) perspective(900px) rotateX(8deg) rotateY(-16deg) rotateZ(-3deg);border-radius:6.6%/4.2%;
-  background:#241f4a url(/soci/v2/card/front-small.webp) center/cover;box-shadow:0 30px 60px rgba(0,0,0,.55);transition:opacity .9s}
-.card-flat b{font-weight:600;font-size:clamp(14px,3.6vw,19px)}
-.card-flat span{font-size:clamp(12px,3vw,15px);opacity:.7}
-.hero-copy{text-align:center;display:grid;justify-items:center}
-.hero h1{font-size:clamp(58px,15vw,128px);line-height:.92}
-.hero .lede{margin:16px auto 0;text-align:center;max-width:34ch}
-.hero .cta{margin-top:26px;display:grid;gap:12px;justify-items:center;width:100%}
-.hero .cta .btn{width:100%;max-width:380px}
-.fee-line{font-size:15px;color:var(--silver)}
-.fee-line b{font-weight:600;color:var(--platinum)}
-@media (min-width:960px){
-  .hero-in{grid-template-columns:1.05fr 1fr;grid-template-rows:auto 1fr;column-gap:4vw;align-items:center;padding-inline:max(var(--g),calc((100% - 1200px)/2))}
-  .hero-logo{grid-column:1/-1;justify-content:flex-start}
-  .hero-logo img{height:36px}
-  .stage{grid-column:2;grid-row:2;min-height:64vh}
-  .hero-copy{grid-column:1;grid-row:2;text-align:left;justify-items:start}
-  .hero .lede{margin:22px 0 0;text-align:left}
-  .hero .cta{justify-items:start}
-}
-@media (max-width:959px) and (max-height:700px){.stage{min-height:30svh}.hero h1{font-size:52px}.hero .lede{font-size:15.5px;margin-top:10px}.hero .cta{margin-top:16px}}
+.hero{background:var(--navy);padding:0;text-align:center}
+.hero-in{display:grid;justify-items:center;gap:clamp(38px,8svh,78px);padding:calc(42px + var(--safe-t)) var(--g) calc(clamp(64px,12svh,120px) + var(--safe-b))}
+.hero-logo img{height:clamp(28px,4vw,36px);width:auto}
+.hero-copy{display:grid;justify-items:center;width:100%}
+.hero h1{font-size:clamp(46px,15vw,120px);line-height:1;text-wrap:balance}
+.hero .lede{margin:20px auto 0;max-width:40ch;text-wrap:balance}
+.hero .cta{margin-top:30px;width:100%}
+.hero .btn{width:100%;max-width:340px}
 </style>
 <header class="hero" id="club">
-  <div class="hero-bg" aria-hidden="true">
-    <img src="/img/soci/sala-720.webp" srcset="/img/soci/sala-720.webp 720w, /img/soci/sala-1080.webp 1080w" sizes="100vw" alt="" fetchpriority="high">
-    <video id="bgv" muted loop playsinline preload="none"><source src="/soci/media/serata-farao.mp4" type="video/mp4"></video>
-  </div>
   <div class="hero-in">
     <a class="hero-logo" href="/" aria-label="Mòrk's Place Jazz &amp; Blues House, il sito del locale"><img src="/img/logo.webp" width="1620" height="291" alt="Mòrk's Place Jazz &amp; Blues House"></a>
-    <div class="stage">
-      <div class="shadow" aria-hidden="true"></div>
-      <div class="card-host" id="card1" role="img" aria-label="La tessera ARCI 2026/2027: trascinala o toccala per girarla">
-        <div class="card-flat" aria-hidden="true"></div>
-      </div>
-    </div>
     <div class="hero-copy">
       <h1>Entra nel club.</h1>
       <p class="lede">Jazz e blues dal vivo in Via Crova 11, a Nizza Monferrato. Cinquanta posti, il palco a pochi passi.</p>
       <div class="cta">
         <a class="btn" id="ctaHero" href="#socio" data-ev="cta_hero">Diventa socio</a>
-        <p class="fee-line">Tessera ARCI valida <b>12 mesi</b>, la ritiri la sera stessa</p>
       </div>
     </div>
   </div>
@@ -134,10 +91,7 @@ section{position:relative;padding:clamp(60px,9vw,120px) 0;scroll-margin-top:0}
 .join{background:linear-gradient(180deg,var(--midnight),var(--navy))}
 .join-grid{display:grid;gap:clamp(36px,6vw,80px);margin-top:clamp(28px,4vw,48px)}
 @media (min-width:960px){.join-grid{grid-template-columns:5fr 6fr;align-items:start}}
-.price{display:flex;align-items:baseline;gap:14px}
-.price b{font-family:var(--serif);font-weight:400;font-size:clamp(76px,12vw,120px);line-height:.9}
-.price span{color:var(--silver)}
-.facts{list-style:none;display:grid;gap:16px;margin-top:26px}.facts li{display:grid;gap:2px;padding-left:18px;border-left:2px solid var(--silver-dim)}.facts b{font-weight:600}.facts span{color:var(--silver);font-size:16px}
+.facts{list-style:none;display:grid;gap:16px}.facts li{display:grid;gap:2px;padding-left:18px;border-left:2px solid var(--silver-dim)}.facts b{font-weight:600}.facts span{color:var(--silver);font-size:16px}
 .panel{border-radius:22px;border:1px solid var(--line);background:rgba(6,9,15,.65);padding:clamp(20px,4vw,34px)}
 .seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--midnight);border:1px solid var(--line)}
 .seg label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:500;color:var(--silver);text-align:center;padding:4px 8px;transition:background .25s,color .25s}
@@ -171,10 +125,9 @@ form .btn{width:100%}
 </style>
 <section class="join" id="socio" aria-labelledby="joinH">
   <div class="wrap">
-    <h2 id="joinH">Diventa socio.</h2>
+    <h2 id="joinH">Diventa socio</h2>
     <div class="join-grid">
       <div>
-        <p class="price"><b>12 mesi</b><span>di serate con la<br>tessera ARCI</span></p>
         <ul class="facts">
           <li><b>La ritiri la sera stessa</b><span>Scrivi su WhatsApp, arrivi, firmi ed entri. Non servono documenti.</span></li>
           <li><b>Martedì, mercoledì e giovedì</b><span>Dalle 20:30 a mezzanotte, più un concerto dal vivo al mese.</span></li>
@@ -284,7 +237,7 @@ form .btn{width:100%}
 <section class="palco" id="palco" aria-labelledby="palcoH">
   <div class="wrap">
     <h2 id="palcoH">Chi è passato dal palco.</h2>
-    
+
     <ul class="artists" id="artists" tabindex="0" aria-label="Musicisti: scorri di lato"></ul>
     <div class="reel-nav"><button type="button" id="aPrev" aria-label="Precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="aNext" aria-label="Successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
@@ -332,14 +285,12 @@ details p{color:var(--silver);padding-bottom:22px;max-width:60ch}
 </main>
 
 <style>
-.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(6,9,15,.9);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px;border-radius:999px;background:rgba(6,9,15,.9);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .bar.on{transform:none}
-.bar p{font-size:14px;line-height:1.25;color:var(--silver)}
-.bar p b{display:block;color:var(--platinum);font-size:15px}
-.bar .btn{min-height:46px;padding:10px 20px;font-size:15px;flex:none}
+.bar .btn{width:100%;min-height:46px;padding:10px 20px;font-size:15px;flex:none}
 @media (min-width:960px){.bar{left:auto;right:28px;bottom:28px}}
 </style>
-<div class="bar" id="bar" aria-hidden="true"><p><b>Tessera ARCI</b>la ritiri la sera stessa</p><a class="btn" href="#socio" tabindex="-1" data-ev="cta_barra">Diventa socio</a></div>
+<div class="bar" id="bar" aria-hidden="true"><a class="btn" href="#socio" tabindex="-1" data-ev="cta_barra">Diventa socio</a></div>
 
 <script>
 {
@@ -371,24 +322,7 @@ details p{color:var(--silver);padding-bottom:22px;max-width:60ch}
     for (const m of [25,50,75,90]) if (d >= m && maxDepth < m) { maxDepth = m; ev('scroll_'+m, null, true); }
   }, {passive:true});
 
-  /* ----- video di sfondo: dopo il caricamento, mai con risparmio dati o movimento ridotto ----- */
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType||''));
-  addEventListener('load', () => {
-    const v = $('#bgv'); if (rm || saveData || !v) return;
-    setTimeout(() => { v.preload = 'auto'; v.play().then(() => v.classList.add('on')).catch(()=>{}); }, 600);
-  });
-
-  /* ----- tessera 3D: caricata dopo la prima schermata; altrimenti resta la versione statica ----- */
-  const canGL = (() => { try { const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); } catch(e){ return false; } })();
-  const lowEnd = (navigator.deviceMemory && navigator.deviceMemory < 2) || saveData;
-  if (canGL && !lowEnd) {
-    const start = () => import('/soci/v2/card.js').then(m => {
-      m.mountCard($('#card1'), {mode:'hero', onInteract:k => ev('card_interact',{modo:k},true)}).catch(()=>{});
-    }).catch(()=>{});
-    if (document.readyState === 'complete') setTimeout(start, 200); else addEventListener('load', () => setTimeout(start, 200));
-  }
-
   /* ----- video della sezione atmosfera ----- */
   $$('.tile.vid').forEach(t => {
     const v = t.querySelector('video'), s = t.querySelector('.sound'), p = t.querySelector('.play');
