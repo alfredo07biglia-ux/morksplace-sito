@@ -134,7 +134,7 @@ section{position:relative;padding:clamp(88px,13vw,168px) 0;scroll-margin-top:0}
 <style>
 .atmo{background:linear-gradient(180deg,var(--midnight),var(--navy) 40%,var(--navy))}
 .atmo-head{display:grid;gap:8px}
-.reel{margin-top:clamp(40px,6vw,64px);display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g) 8px;margin-inline:calc(var(--g)*-1);scrollbar-width:none}
+.reel{margin-top:clamp(40px,6vw,64px);display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding:0 var(--g) 8px;margin-inline:calc(var(--g)*-1);scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .reel>*{scroll-snap-align:center}
 @media (min-width:960px){.reel{grid-auto-flow:row;grid-template-columns:1fr 1fr 1fr 1fr;overflow:visible;margin-inline:0;padding:0;align-items:end}}
@@ -247,20 +247,25 @@ section{position:relative;padding:clamp(88px,13vw,168px) 0;scroll-margin-top:0}
 <!-- ============ 05 · Il nostro palco ============ -->
 <style>
 .palco{background:var(--midnight)}
-.artists{list-style:none;margin-top:clamp(40px,6vw,64px);display:grid;grid-auto-flow:column;grid-auto-columns:min(68vw,320px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g) 8px;margin-inline:calc(var(--g)*-1);scrollbar-width:none}
+.artists{list-style:none;margin-top:clamp(40px,6vw,64px);display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,300px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding:0 var(--g) 8px;margin-inline:calc(var(--g)*-1);scrollbar-width:none}
 .artists::-webkit-scrollbar{display:none}
-.artists li{scroll-snap-align:start;display:grid;gap:12px}
-.artists img{width:100%;aspect-ratio:1200/1698;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--navy)}
-.artists strong{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05}
+.artists li{scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--navy-2)}
+.artists img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.artists li:hover img{transform:scale(1.04)}
+.artists li::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,9,15,.92) 0%,rgba(6,9,15,.15) 45%,rgba(6,9,15,0) 60%)}
+.artists .who{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:grid;gap:2px}
+.artists strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,34px);line-height:1.02}
 .artists span{color:var(--silver);font-size:15px}
-.artists em{font-style:normal;font-size:13px;color:#0B1424;background:var(--metal);padding:3px 10px;border-radius:999px;justify-self:start}
-@media (min-width:960px){.artists{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin-inline:0;padding:0}}
+.artists small{color:var(--silver-dim);font-size:13px;margin-top:4px}
+@media (min-width:960px){.artists{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding:0;gap:22px}}
+.palco .reel-nav{margin-top:18px}
 </style>
 <section class="palco" id="palco" aria-labelledby="palcoH">
   <div class="wrap">
     <h2 id="palcoH">Chi è passato dal palco.</h2>
-    <p class="lede">I concerti del Mòrk's Place, uno dopo l'altro. Le prossime date escono sul canale WhatsApp.</p>
-    <ul class="artists" id="artists" aria-live="polite"></ul>
+    <p class="lede">I musicisti che hanno suonato sul Bobby Durham stage. Le prossime date escono sul canale WhatsApp.</p>
+    <ul class="artists" id="artists" tabindex="0" aria-label="Musicisti: scorri di lato"></ul>
+    <div class="reel-nav"><button type="button" id="aPrev" aria-label="Precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="aNext" aria-label="Successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
@@ -481,21 +486,29 @@ details p{color:var(--silver);padding-bottom:22px;max-width:60ch}
   /* ----- il nostro palco: dal file dei concerti del sito ----- */
   const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
   const GG = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+  const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   fetch('/data/concerti.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : []).then(list => {
     const today = new Date(); today.setHours(0,0,0,0);
-    const ul = $('#artists');
-    list.slice().sort((a,b) => a.data < b.data ? 1 : -1).forEach(c => {
-      const d = new Date(c.data + 'T00:00:00'), fut = d >= today;
-      const li = document.createElement('li');
-      const img = document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.width=600; img.height=849;
-      img.src = '/' + (c.locandina_piccola || c.locandina); img.alt = 'Locandina: ' + c.artista;
-      const n = document.createElement('strong'); n.textContent = c.artista;
-      const s = document.createElement('span'); s.textContent = GG[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear() + (c.formazione_it ? ' · ' + c.formazione_it : '');
-      li.append(img);
-      if (fut) { const e = document.createElement('em'); e.textContent = 'Prossimo concerto' + (c.prezzo ? ' · contributo ' + c.prezzo + ' €' : ''); li.append(e); }
-      li.append(n, s); ul.append(li);
+    const ul = $('#artists'), seen = new Set();
+    list.filter(c => new Date(c.data + 'T00:00:00') < today).sort((a,b) => a.data < b.data ? 1 : -1).forEach(c => {
+      const d = new Date(c.data + 'T00:00:00');
+      (c.musicisti || [{nome:c.artista}]).forEach(m => {
+        const id = slug(m.nome); if (seen.has(id)) return; seen.add(id);
+        const li = document.createElement('li');
+        const img = document.createElement('img'); img.loading = 'lazy'; img.decoding = 'async'; img.width = 640; img.height = 800;
+        img.src = '/img/artisti/' + id + '.webp'; img.alt = m.nome; img.onerror = () => img.remove();
+        const w = document.createElement('div'); w.className = 'who';
+        const n = document.createElement('strong'); n.textContent = m.nome;
+        const i = document.createElement('span'); i.textContent = m.strumento_it ? m.strumento_it.charAt(0).toUpperCase() + m.strumento_it.slice(1) : '';
+        const q = document.createElement('small'); q.textContent = d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear();
+        w.append(n, i, q); li.append(img, w); ul.append(li);
+      });
     });
   }).catch(() => {});
+  const art = $('#artists');
+  const astep = k => art.scrollBy({left: k * (art.firstElementChild ? art.firstElementChild.getBoundingClientRect().width + 18 : 300), behavior: rm ? 'auto' : 'smooth'});
+  $('#aPrev').onclick = () => astep(-1); $('#aNext').onclick = () => astep(1);
+  art.addEventListener('keydown', e => { if (e.key==='ArrowRight') astep(1); if (e.key==='ArrowLeft') astep(-1); });
 
   /* ----- diventa socio: due percorsi, messaggio WhatsApp ----- */
   const f = $('#f'), nameI = $('#fName'), othersI = $('#fOthers'), missI = $('#fMissing'), bubble = $('#bubble'), send = $('#send'), err = $('#err');
