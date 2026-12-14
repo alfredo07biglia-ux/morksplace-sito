@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 const BASE = new URL('./card/', import.meta.url).href;
-const CW = 8.56, CH = 5.398, CT = 0.14, CR = 0.34;   // proporzioni ID-1, spessore leggermente accentuato
+const CW = 5.398, CH = 8.56, CT = 0.12, CR = 0.34;   // proporzioni ID-1, spessore leggermente accentuato
 
 function roundedRect(w, h, r) {
   const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
@@ -24,7 +24,7 @@ function faceGeometry(w, h, r) {
 
 /* Segnaposto: la grafica definitiva della tessera arriverà da Alfredo.
    Per inserirla: mettere card/front.webp e card/back.webp (1600x1009) e impostare ARTWORK = true. */
-const ARTWORK = false;
+const ARTWORK = true;   // tessera ARCI 2026/2027 reale: verticale, retro senza sponsor
 function placeholderTexture(side) {
   const c = document.createElement('canvas'); c.width = 1600; c.height = 1009;
   const g = c.getContext('2d');
@@ -63,7 +63,7 @@ export async function mountCard(host, { mode = 'hero', onInteract, scrollEl } = 
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = ARTWORK ? 0.9 : 1.05;
   const canvas = renderer.domElement;
   canvas.className = 'card-gl'; canvas.setAttribute('aria-hidden', 'true');
 
@@ -74,20 +74,20 @@ export async function mountCard(host, { mode = 'hero', onInteract, scrollEl } = 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   camera.position.set(0, 0, 21);
 
-  const key = new THREE.DirectionalLight(0xdfe7ff, 2.4); key.position.set(-6, 6, 9); scene.add(key);
+  const key = new THREE.DirectionalLight(0xdfe7ff, ARTWORK ? 1.1 : 2.4); key.position.set(-6, 6, 9); scene.add(key);
   const rim = new THREE.DirectionalLight(0x8fb2ff, 1.4); rim.position.set(7, -3, -4); scene.add(rim);
-  const fill = new THREE.DirectionalLight(0xb8c8ff, 0.9); fill.position.set(2, -2, 12); scene.add(fill);
+  const fill = new THREE.DirectionalLight(0xb8c8ff, ARTWORK ? 0.25 : 0.9); fill.position.set(2, -2, 12); scene.add(fill);
 
   const [fC, bC] = await loadTextures(renderer.capabilities.getMaxAnisotropy());
   const faceMat = c => new THREE.MeshPhysicalMaterial({
-    map: c, metalness: 0.75, roughness: 0.38, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 1.3 });
+    map: c, color: ARTWORK ? 0xb4b4be : 0xffffff, metalness: ARTWORK ? 0.05 : 0.75, roughness: ARTWORK ? 0.62 : 0.38, clearcoat: ARTWORK ? 0.18 : 0.85, clearcoatRoughness: 0.25, envMapIntensity: ARTWORK ? 0.1 : 1.3 });
 
   const card = new THREE.Group();
   const bodyShape = roundedRect(CW, CH, CR), bev = 0.028;
   const body = new THREE.Mesh(
     new THREE.ExtrudeGeometry(bodyShape, { depth: CT - bev * 2, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 5, curveSegments: 28 }),
-    [new THREE.MeshPhysicalMaterial({ color: 0x101c31, metalness: 1, roughness: 0.42, envMapIntensity: 1 }),
-     new THREE.MeshPhysicalMaterial({ color: 0xc3c9d2, metalness: 1, roughness: 0.22, clearcoat: 0.6, envMapIntensity: 1.6 })]);
+    [new THREE.MeshPhysicalMaterial({ color: 0x241f4a, metalness: 0, roughness: 0.5 }),
+     new THREE.MeshPhysicalMaterial({ color: ARTWORK ? 0xe9e9ee : 0xc3c9d2, metalness: ARTWORK ? 0.1 : 1, roughness: 0.35, clearcoat: 0.6, envMapIntensity: 1.2 })]);
   body.position.z = -(CT - bev * 2) / 2; card.add(body);
   const fg = faceGeometry(CW - 0.012, CH - 0.012, CR - 0.006);
   const front = new THREE.Mesh(fg, faceMat(fC)); front.position.z = CT / 2 + 0.0015; card.add(front);
@@ -101,7 +101,7 @@ export async function mountCard(host, { mode = 'hero', onInteract, scrollEl } = 
     const r = host.getBoundingClientRect(); if (!r.width) return;
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height;
-    const fit = Math.max(CW * (mode === 'hero' ? 1.22 : 1.32) / camera.aspect, CH * (mode === 'hero' ? 1.42 : 1.55));          // la carta occupa la larghezza disponibile
+    const fit = Math.max(CW * 1.45 / camera.aspect, CH * 1.14);          // la carta occupa la larghezza disponibile
     camera.position.z = fit / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     camera.updateProjectionMatrix(); draw();
   }

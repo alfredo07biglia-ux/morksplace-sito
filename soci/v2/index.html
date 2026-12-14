@@ -76,15 +76,14 @@ section{position:relative;padding:clamp(60px,9vw,120px) 0;scroll-margin-top:0}
 .hero-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:calc(18px + var(--safe-t)) var(--g) calc(28px + var(--safe-b));min-height:100svh}
 .hero-logo{display:flex;justify-content:center}
 .hero-logo img{height:30px;width:auto}
-.stage{position:relative;min-height:min(38svh,62vw);display:grid;place-items:center}
+.stage{position:relative;min-height:min(44svh,96vw);display:grid;place-items:center}
 .stage .shadow{position:absolute;left:18%;right:18%;bottom:8%;height:14%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),transparent 70%);filter:blur(10px)}
 .card-host{position:absolute;inset:0}
 .card-host canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .9s}
 .card-host.gl-on canvas{opacity:1}
 .card-host.gl-on .card-flat{opacity:0}
-.card-flat{position:absolute;left:50%;top:50%;width:min(76%,420px);aspect-ratio:85.6/53.98;transform:translate(-50%,-50%) perspective(900px) rotateX(9deg) rotateY(-16deg) rotateZ(-3deg);border-radius:4.2%/6.6%;
-  background:linear-gradient(135deg,#1a2c4a,#0e1a2e);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(200,205,213,.55);display:grid;place-content:center;text-align:center;gap:4px;color:var(--silver);transition:opacity .9s}
-.card-flat::before{content:"";position:absolute;inset:7%;border:1.5px dashed rgba(200,205,213,.5);border-radius:3%}
+.card-flat{position:absolute;left:50%;top:50%;height:min(84%,440px);aspect-ratio:53.98/85.6;transform:translate(-50%,-50%) perspective(900px) rotateX(8deg) rotateY(-16deg) rotateZ(-3deg);border-radius:6.6%/4.2%;
+  background:#241f4a url(/soci/v2/card/front-small.webp) center/cover;box-shadow:0 30px 60px rgba(0,0,0,.55);transition:opacity .9s}
 .card-flat b{font-weight:600;font-size:clamp(14px,3.6vw,19px)}
 .card-flat span{font-size:clamp(12px,3vw,15px);opacity:.7}
 .hero-copy{text-align:center;display:grid;justify-items:center}
@@ -114,8 +113,8 @@ section{position:relative;padding:clamp(60px,9vw,120px) 0;scroll-margin-top:0}
     <a class="hero-logo" href="/" aria-label="Mòrk's Place Jazz &amp; Blues House, il sito del locale"><img src="/img/logo.webp" width="1620" height="291" alt="Mòrk's Place Jazz &amp; Blues House"></a>
     <div class="stage">
       <div class="shadow" aria-hidden="true"></div>
-      <div class="card-host" id="card1" role="img" aria-label="La tessera di Mòrk's Place: trascinala o toccala per girarla">
-        <div class="card-flat" aria-hidden="true"><b>Grafica della tessera</b><span>segnaposto · in arrivo</span></div>
+      <div class="card-host" id="card1" role="img" aria-label="La tessera ARCI 2026/2027: trascinala o toccala per girarla">
+        <div class="card-flat" aria-hidden="true"></div>
       </div>
     </div>
     <div class="hero-copy">
