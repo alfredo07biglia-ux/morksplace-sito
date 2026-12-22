@@ -276,9 +276,23 @@ def card(c, lang):
         e(c['artista']), e(c['formazione_' + k]), e(c['descrizione_' + k]), who)
 
 
+def tba(c, lang):
+    """Data confermata, artista da annunciare: in concerti.json basta {"data": ..., "da_annunciare": true}."""
+    d = datetime.date.fromisoformat(c['data'])
+    if lang == 'it':
+        s = '%s %d %s %d' % (GIORNI[d.weekday()], d.day, MESI[d.month - 1], d.year)
+        s = '%s: concerto dal vivo. Chi suona lo annunciamo a breve sul canale WhatsApp e su Instagram.' % (s[0].upper() + s[1:])
+    else:
+        s = ('%s %d %s %d: live concert. We will announce who is playing soon on our WhatsApp channel and on Instagram.'
+             % (DAYS[d.weekday()], d.day, MONTHS[d.month - 1], d.year))
+    return '<p class="empty" data-tba="%s">%s</p>' % (c['data'], html.escape(s))
+
+
 def build_concerts(lang, concerti, today):
     t = T[lang]
     e = html.escape
+    attesa = sorted([c for c in concerti if c.get('da_annunciare') and c['data'] >= today], key=lambda c: c['data'])
+    concerti = [c for c in concerti if not c.get('da_annunciare')]
     up = sorted([c for c in concerti if c['data'] >= today], key=lambda c: c['data'])
     past = sorted([c for c in concerti if c['data'] < today], key=lambda c: c['data'], reverse=True)
     ld = {'@context': 'https://schema.org', '@graph': [event_ld(c, lang) for c in concerti]}
@@ -287,7 +301,8 @@ def build_concerts(lang, concerti, today):
         book = 'Prenota la prevendita' if lang == 'it' else 'Book your presale'
         book_href = t['home'] + '#evento'
     up_html = ('<div class="grid" id="next">%s</div>' % ''.join(card(c, lang) for c in up)) if up else \
-        '<div class="grid" id="next"></div><p class="empty" id="none">%s</p>' % e(t['none'])
+        '<div class="grid" id="next"></div>' + ('' if attesa else '<p class="empty" id="none">%s</p>' % e(t['none']))
+    up_html += ''.join(tba(c, lang) for c in attesa)
     page = """<!doctype html>
 <!-- GENERATO da tools/build.py (dati in data/concerti.json): non modificare a mano -->
 <html lang="%(lang)s">
@@ -326,7 +341,7 @@ def build_concerts(lang, concerti, today):
     <p class="lead">%(lead)s</p>
     <h2>%(next)s</h2>
     %(up)s
-    <a class="btn" href="%(book_href)s">%(book)s</a>
+    <a class="btn" id="book" href="%(book_href)s">%(book)s</a>
     <h2 id="archivio">%(past_t)s</h2>
     <div class="grid" id="past">%(past)s</div>
   </main>
@@ -342,7 +357,9 @@ def build_concerts(lang, concerti, today):
 (function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),
   n=document.getElementById('next'),p=document.getElementById('past');if(!n||!p)return;
   [].slice.call(n.querySelectorAll('.gig')).reverse().forEach(function(g){if(g.getAttribute('data-date')<t)p.insertBefore(g,p.firstChild)});
-  if(!n.querySelector('.gig')&&!document.getElementById('none')){var e=document.createElement('p');e.className='empty';e.textContent=%(none_js)s;n.after(e)}})();
+  [].slice.call(document.querySelectorAll('[data-tba]')).forEach(function(x){if(x.getAttribute('data-tba')<t)x.remove()});
+  if(!n.querySelector('.gig')){var b=document.getElementById('book');b.textContent=%(book_js)s;b.href=%(book_href_js)s}
+  if(!n.querySelector('.gig')&&!document.querySelector('[data-tba]')&&!document.getElementById('none')){var e=document.createElement('p');e.className='empty';e.textContent=%(none_js)s;n.after(e)}})();
 </script>
 </body>
 </html>
@@ -350,6 +367,7 @@ def build_concerts(lang, concerti, today):
            ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), css=CSS,
            olang='en' if lang == 'it' else 'it', up=up_html,
            past=''.join(card(c, lang) for c in past), past_t=t['past'], ig=INSTAGRAM, wa=WA_CANALE,
+           book_js=json.dumps(t['book'], ensure_ascii=False), book_href_js=json.dumps(t['book_href']),
            none_js=json.dumps(t['none'], ensure_ascii=False),
            title=e(t['title']), desc=e(t['desc']), book=e(book), book_href=book_href)
     write(t['path'].strip('/') + '/index.html', page)
@@ -360,7 +378,7 @@ def build_sitemap(concerti, today):
     imgs_home = ['og.jpg', 'palco.webp', 'sala.webp', 'murale.webp', 'bancone-wide.webp',
                  'pianoforte.webp', 'insegna.webp', 'seconda-1.webp']
     pairs = [('/', '/en/', ['/img/' + i for i in imgs_home]),
-             ('/concerti/', '/en/concerts/', ['/' + c['locandina'] for c in concerti])]
+             ('/concerti/', '/en/concerts/', ['/' + c['locandina'] for c in concerti if not c.get('da_annunciare')])]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml" '
