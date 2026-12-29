@@ -297,7 +297,7 @@ def build_concerts(lang, concerti, today):
     past = sorted([c for c in concerti if c['data'] < today], key=lambda c: c['data'], reverse=True)
     ld = {'@context': 'https://schema.org', '@graph': [event_ld(c, lang) for c in concerti]}
     book, book_href = t['book'], t['book_href']
-    if up and up[0].get('prezzo'):  # concerto con prevendita: si prenota dalla sezione evento della home
+    if up and up[0].get('prevendita_dal'):  # concerto con prevendita: si prenota dalla sezione evento della home
         book = 'Prenota la prevendita' if lang == 'it' else 'Book your presale'
         book_href = t['home'] + '#evento'
     up_html = ('<div class="grid" id="next">%s</div>' % ''.join(card(c, lang) for c in up)) if up else \

@@ -66,6 +66,44 @@
   },
   {
     "data": "2027-01-08",
-    "da_annunciare": true
+    "ora": "21:30",
+    "slug": "la-pausa-del-duca",
+    "artista": "La pausa del Duca",
+    "formazione_it": "Tales of Whales Jazz Consort",
+    "formazione_en": "Tales of Whales Jazz Consort",
+    "descrizione_it": "E se una mattina Duke Ellington si fosse svegliato tardi? Un melologo jazz di e con Roberto Lazzarino: una voce che racconta e una band che le suona intorno.",
+    "descrizione_en": "What if, one morning, Duke Ellington had slept in? A jazz melologue written and performed by Roberto Lazzarino: one voice telling a story (in Italian), and a band playing all around it.",
+    "musicisti": [
+      {
+        "nome": "Roberto Lazzarino",
+        "strumento_it": "tenor sax e voce recitante",
+        "strumento_en": "tenor sax and narration"
+      },
+      {
+        "nome": "Chiara Lenzi",
+        "strumento_it": "voce",
+        "strumento_en": "vocals"
+      },
+      {
+        "nome": "Orlando Lastrico",
+        "strumento_it": "pianoforte",
+        "strumento_en": "piano"
+      },
+      {
+        "nome": "Marco De Marzi",
+        "strumento_it": "contrabbasso",
+        "strumento_en": "double bass"
+      },
+      {
+        "nome": "Max Grecchi",
+        "strumento_it": "batteria",
+        "strumento_en": "drums"
+      }
+    ],
+    "locandina": "img/concerti/2027-01-08-la-pausa-del-duca.webp",
+    "locandina_piccola": "img/concerti/2027-01-08-la-pausa-del-duca-600.webp",
+    "larghezza": 1200,
+    "altezza": 1697,
+    "prezzo": 10
   }
 ]
