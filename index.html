@@ -1045,8 +1045,8 @@ footer{background:linear-gradient(180deg,rgba(14,27,42,.55) 0%,rgba(18,48,74,.65
   var CHIUSURE=[];
   /* riapertura: prima di questa data nessuna sera è prenotabile. Dopo valgono i GIORNI (0=domenica … 6=sabato) più il concerto confermato.
      Dal 30/12/2026 solo giovedì, sera valida sia col vecchio sia col nuovo orario; dal cambio orario del 1/1/2027 diventa [4,5,6] */
-  var RIAPERTURA='2027-01-07', GIORNI=[4];
-  function serata(d){return iso(d)>=RIAPERTURA&&GIORNI.indexOf(d.getDay())>=0&&CHIUSURE.indexOf(iso(d))<0}
+  var RIAPERTURA='2027-01-07', GIORNI=[4], APERTURE_EXTRA=['2026-12-30']; /* sere aperte prima della riapertura */
+  function serata(d){return APERTURE_EXTRA.indexOf(iso(d))>=0||iso(d)>=RIAPERTURA&&GIORNI.indexOf(d.getDay())>=0&&CHIUSURE.indexOf(iso(d))<0}
 
   /* ---------- dati online (Supabase): solo lettura pubblica di "aperto" e locandina ---------- */
   var SB='https://ioaifwmurjlgrkpmjaxi.supabase.co', KEY='sb_publishable_JbHpR373pyoLA_UsLkBNmQ_QrOc7KdN';
@@ -1194,7 +1194,7 @@ footer{background:linear-gradient(180deg,rgba(14,27,42,.55) 0%,rgba(18,48,74,.65
       for(i=0;i<60;i++){ev=false;if(serata(d))break;d.setDate(d.getDate()+1)}
       var when=i===0?L('stasera','tonight'):(i===1?L('domani','tomorrow'):L(DAYS[d.getDay()],DAYS_EN[d.getDay()]));
       lt.textContent=LANG==='en'?'Opens '+when+' at '+fmtTime(ORARIO):(ev?'Musica dal vivo '+when:'Apre '+when)+' alle '+ORARIO;
-      if(iso(today12())<RIAPERTURA){var rd=longDate(pd(RIAPERTURA));lt.textContent=LANG==='en'?'We reopen '+rd:'Riapriamo '+rd.toLowerCase()}
+      if(iso(today12())<RIAPERTURA&&i>0){var rd=longDate(pd(RIAPERTURA));lt.textContent=LANG==='en'?'We reopen '+rd:'Riapriamo '+rd.toLowerCase()}
     }
     var ch=$('#chiusure');if(ch&&iso(today12())>=RIAPERTURA)ch.remove();
     var ne=nextEvent(), label=longDate(ne), dataOk=iso(ne)===DATA_CONFERMATA;
