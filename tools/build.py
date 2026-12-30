@@ -394,6 +394,11 @@ def build_sitemap(concerti, today):
             for i in imgs:
                 out.append('    <image:image><image:loc>%s%s</image:loc></image:image>' % (SITE, i))
             out.append('  </url>')
+    # solo in italiano
+    out.append('  <url>')
+    out.append('    <loc>%s/associazione/</loc>' % SITE)
+    out.append('    <lastmod>%s</lastmod>' % today)
+    out.append('  </url>')
     out.append('</urlset>')
     write('sitemap.xml', '\n'.join(out) + '\n')
 
