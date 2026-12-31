@@ -430,7 +430,7 @@ details p{color:var(--silver);padding-bottom:22px;max-width:60ch}
       }
       const t = el('time', '', cap(quando) + (c.ora ? ', ore ' + c.ora : '')); t.dateTime = c.data + (c.ora ? 'T' + c.ora : '');
       info.append(t, el('h3', '', c.da_annunciare ? 'Concerto dal vivo' : c.artista));
-      if (c.da_annunciare) info.append(el('p', 'txt', 'Chi suona lo annunciamo a breve sul canale WhatsApp e su Instagram.'));
+      if (c.da_annunciare) info.append(el('p', 'txt', 'Chi suona lo annunciamo a breve sul canale WhatsApp, su Instagram e su Facebook.'));
       else {
         if (c.formazione_it) info.append(el('p', 'kind', c.formazione_it));
         if (c.descrizione_it) info.append(el('p', 'txt', c.descrizione_it));

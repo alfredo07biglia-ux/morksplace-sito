@@ -24,6 +24,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://morksplace.it'
 INSTAGRAM = 'https://www.instagram.com/morksplace/'
+FACEBOOK = 'https://www.facebook.com/morksplace'
 WA_CANALE = 'https://whatsapp.com/channel/0029VbDwIwuBadmboTmtaT38'
 
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
@@ -182,7 +183,7 @@ T = {
                lead="Un venerdì al mese Mòrk's Place ospita un concerto dal vivo, nella sala di Via Crova 11 "
                     "a Nizza Monferrato. Qui trovi le serate in programma e l'archivio di quelle passate, con le locandine.",
                next='In programma', past='Archivio',
-               none="Il prossimo concerto lo annunciamo a breve sul canale WhatsApp e su Instagram.",
+               none="Il prossimo concerto lo annunciamo a breve sul canale WhatsApp, su Instagram e su Facebook.",
                book='Prenota un tavolo', book_href='/#prenota', back='← Torna al sito',
                poster='Locandina del concerto', with_='Con', at='ore',
                club="Circolo ARCI · Via Crova 11, 14049 Nizza Monferrato (AT)", privacy='Privacy e cookie',
@@ -195,7 +196,7 @@ T = {
                lead="One Friday a month Mòrk's Place hosts a live concert in the room at Via Crova 11, "
                     "Nizza Monferrato. Here you will find the upcoming nights and the archive of past ones, with the posters.",
                next='Upcoming', past='Archive',
-               none="We will announce the next concert soon on our WhatsApp channel and on Instagram.",
+               none="We will announce the next concert soon on our WhatsApp channel, Instagram and Facebook.",
                book='Book a table', book_href='/en/#prenota', back='← Back to the website',
                poster='Concert poster', with_='With', at='',
                club="ARCI members' club · Via Crova 11, 14049 Nizza Monferrato (AT), Italy", privacy='Privacy and cookies',
@@ -281,9 +282,9 @@ def tba(c, lang):
     d = datetime.date.fromisoformat(c['data'])
     if lang == 'it':
         s = '%s %d %s %d' % (GIORNI[d.weekday()], d.day, MESI[d.month - 1], d.year)
-        s = '%s: concerto dal vivo. Chi suona lo annunciamo a breve sul canale WhatsApp e su Instagram.' % (s[0].upper() + s[1:])
+        s = '%s: concerto dal vivo. Chi suona lo annunciamo a breve sul canale WhatsApp, su Instagram e su Facebook.' % (s[0].upper() + s[1:])
     else:
-        s = ('%s %d %s %d: live concert. We will announce who is playing soon on our WhatsApp channel and on Instagram.'
+        s = ('%s %d %s %d: live concert. We will announce who is playing soon on our WhatsApp channel, Instagram and Facebook.'
              % (DAYS[d.weekday()], d.day, MONTHS[d.month - 1], d.year))
     return '<p class="empty" data-tba="%s">%s</p>' % (c['data'], html.escape(s))
 
@@ -349,6 +350,7 @@ def build_concerts(lang, concerti, today):
     <p>Mòrk's Place Jazz &amp; Blues House · %(club)s</p>
     <p><a href="tel:+393532248598">353 224 8598</a> · <a href="tel:+393474513225">347 451 3225</a> ·
       <a href="%(ig)s" rel="me noopener" target="_blank">Instagram @morksplace</a> ·
+      <a href="%(fb)s" rel="me noopener" target="_blank">Facebook @morksplace</a> ·
       <a href="%(wa)s" rel="noopener" target="_blank">%(channel)s</a> · <a href="/privacy.html">%(privacy)s</a></p>
   </footer>
 </div>
@@ -366,7 +368,7 @@ def build_concerts(lang, concerti, today):
 """ % dict(t, site=SITE, ogimg=SITE + '/img/og.jpg',
            ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), css=CSS,
            olang='en' if lang == 'it' else 'it', up=up_html,
-           past=''.join(card(c, lang) for c in past), past_t=t['past'], ig=INSTAGRAM, wa=WA_CANALE,
+           past=''.join(card(c, lang) for c in past), past_t=t['past'], ig=INSTAGRAM, fb=FACEBOOK, wa=WA_CANALE,
            book_js=json.dumps(t['book'], ensure_ascii=False), book_href_js=json.dumps(t['book_href']),
            none_js=json.dumps(t['none'], ensure_ascii=False),
            title=e(t['title']), desc=e(t['desc']), book=e(book), book_href=book_href)
