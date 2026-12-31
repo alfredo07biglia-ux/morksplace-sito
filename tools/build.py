@@ -377,7 +377,7 @@ def build_concerts(lang, concerti, today):
 
 # ---------------------------------------------------------------- sitemap
 def build_sitemap(concerti, today):
-    imgs_home = ['og-palco.jpg', 'piano-palco.webp', 'sala.webp', 'murale.webp', 'bancone-wide.webp',
+    imgs_home = ['og-palco.jpg', 'piano-palco.webp', 'sala.webp', 'murale.webp', 'bar-cocktail.webp',
                  'piano-kawai-palco.webp', 'insegna.webp', 'seconda-1.webp']
     pairs = [('/', '/en/', ['/img/' + i for i in imgs_home]),
              ('/concerti/', '/en/concerts/', ['/' + c['locandina'] for c in concerti if not c.get('da_annunciare')])]
