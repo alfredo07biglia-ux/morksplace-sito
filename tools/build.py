@@ -110,7 +110,7 @@ def build_home_en():
                 "<title>Mòrk's Place · Live Jazz &amp; Blues in Nizza Monferrato, Piedmont</title>", head)
     head = sub1(r'<meta name="description" content="[^"]*">',
                 '<meta name="description" content="Mòrk\'s Place, an ARCI members\' club in Nizza Monferrato (Asti, Piedmont): '
-                'live jazz and blues, whisky, spirits and cocktails. Open Tuesday to Thursday from 8:30 pm, one concert a month. '
+                'live jazz and blues, whisky, spirits and cocktails. Open Thursday to Saturday from 8:30 pm, two concerts a month. '
                 'Book your table on WhatsApp.">', head)
     head = sub1(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s/en/">' % SITE, head)
     head = sub1(r'<meta property="og:locale" content="it_IT">',
@@ -119,7 +119,7 @@ def build_home_en():
                 '<meta property="og:title" content="Mòrk\'s Place · Jazz &amp; Blues House">', head)
     head = sub1(r'<meta property="og:description" content="[^"]*">',
                 '<meta property="og:description" content="ARCI members\' club with live music in Nizza Monferrato. '
-                'Open Tuesday, Wednesday and Thursday, jazz and blues one Friday a month.">', head)
+                'Open Thursday, Friday and Saturday, live jazz and blues two Fridays a month.">', head)
     head = sub1(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s/en/">' % SITE, head)
     head = sub1(r'<meta property="og:image:alt" content="[^"]*">',
                 '<meta property="og:image:alt" content="The stage at Mòrk\'s Place with the club logo">', head)
@@ -180,7 +180,7 @@ T = {
                desc="Tutti i concerti di Mòrk's Place, jazz e blues dal vivo a Nizza Monferrato (AT): "
                     "le serate in programma e l'archivio con le locandine.",
                h1='I concerti',
-               lead="Un venerdì al mese Mòrk's Place ospita un concerto dal vivo, nella sala di Via Crova 11 "
+               lead="Due venerdì al mese Mòrk's Place ospita un concerto dal vivo, nella sala di Via Crova 11 "
                     "a Nizza Monferrato. Qui trovi le serate in programma e l'archivio di quelle passate, con le locandine.",
                next='In programma', past='Archivio',
                none="Il prossimo concerto lo annunciamo a breve sul canale WhatsApp, su Instagram e su Facebook.",
@@ -193,7 +193,7 @@ T = {
                desc="All concerts at Mòrk's Place, live jazz and blues in Nizza Monferrato (Asti, Piedmont): "
                     "upcoming nights and the archive with the posters.",
                h1='Concerts',
-               lead="One Friday a month Mòrk's Place hosts a live concert in the room at Via Crova 11, "
+               lead="Two Fridays a month Mòrk's Place hosts a live concert in the room at Via Crova 11, "
                     "Nizza Monferrato. Here you will find the upcoming nights and the archive of past ones, with the posters.",
                next='Upcoming', past='Archive',
                none="We will announce the next concert soon on our WhatsApp channel, Instagram and Facebook.",
