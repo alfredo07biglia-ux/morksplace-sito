@@ -54,6 +54,7 @@ footer p+p{margin-top:8px}
 .txt p{max-width:62ch;color:var(--silver)}.txt p+p{margin-top:16px}.txt strong{color:var(--text);font-weight:600}
 .rows{list-style:none;border-top:1px solid var(--line)}.rows li{display:grid;gap:2px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .rows b{font-weight:600}.rows span{color:var(--silver)}
+.rows strong{font-weight:600;color:var(--text)}.rows .mus{list-style:none;margin:4px 0 0;padding:0}.rows .mus li{display:block;padding:2px 0;border:0}
 @media (min-width:600px){.rows li{grid-template-columns:200px 1fr}}
 .aims{margin-top:12px;padding-left:20px;color:var(--silver);max-width:62ch}.aims li+li{margin-top:8px}
 .steps{counter-reset:s;list-style:none;display:grid;gap:22px}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;color:var(--silver)}
@@ -134,7 +135,11 @@ fetch('/data/concerti.json').then(function(r){return r.json()}).then(function(l)
   t=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2),u=document.getElementById('conc');
   l.filter(function(c){return c.artista&&c.data<t}).sort(function(a,b){return a.data<b.data?1:-1}).forEach(function(c){
     var p=c.data.split('-'),i=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');
-    b.textContent=(+p[2])+' '+M[p[1]-1]+' '+p[0];s.textContent=c.artista;i.append(b,s);u.append(i)});
+    b.textContent=(+p[2])+' '+M[p[1]-1]+' '+p[0];
+    var m=c.musicisti||[],e=document.createElement('strong');e.textContent=c.artista;s.append(e);
+    if(m.length){var k=document.createElement('ul');k.className='mus';m.forEach(function(x){var q=document.createElement('li'),z=x.strumento_it||'';
+      q.textContent=(m.length===1&&x.nome===c.artista)?z.charAt(0).toUpperCase()+z.slice(1):x.nome+(z?', '+z:'');k.append(q)});s.append(k)}
+    i.append(b,s);u.append(i)});
 }).catch(function(){});
 </script>
 </body>

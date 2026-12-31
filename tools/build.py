@@ -365,7 +365,7 @@ def build_concerts(lang, concerti, today):
 </script>
 </body>
 </html>
-""" % dict(t, site=SITE, ogimg=SITE + '/img/og.jpg',
+""" % dict(t, site=SITE, ogimg=SITE + '/img/og-palco.jpg',
            ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), css=CSS,
            olang='en' if lang == 'it' else 'it', up=up_html,
            past=''.join(card(c, lang) for c in past), past_t=t['past'], ig=INSTAGRAM, fb=FACEBOOK, wa=WA_CANALE,
@@ -377,8 +377,8 @@ def build_concerts(lang, concerti, today):
 
 # ---------------------------------------------------------------- sitemap
 def build_sitemap(concerti, today):
-    imgs_home = ['og.jpg', 'palco.webp', 'sala.webp', 'murale.webp', 'bancone-wide.webp',
-                 'pianoforte.webp', 'insegna.webp', 'seconda-1.webp']
+    imgs_home = ['og-palco.jpg', 'piano-palco.webp', 'sala.webp', 'murale.webp', 'bancone-wide.webp',
+                 'piano-kawai-palco.webp', 'insegna.webp', 'seconda-1.webp']
     pairs = [('/', '/en/', ['/img/' + i for i in imgs_home]),
              ('/concerti/', '/en/concerts/', ['/' + c['locandina'] for c in concerti if not c.get('da_annunciare')])]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
