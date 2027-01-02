@@ -17,50 +17,113 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Link corto dei biglietti: morksplace.it/p/?codice porta alla pagina di pagamento di quella prenotazione. Pagina nascosta: non va in sitemap né nei menu. -->
+<!-- Link corto dei biglietti: morksplace.it/p/?codice. Ognuno al tavolo sceglie quanti biglietti paga. Pagina nascosta: non va in sitemap né nei menu. -->
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0a1220;color:#eef1f6;font:17px/1.55 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:30em;padding:32px 24px;text-align:center}
-img{height:42px;width:auto;margin-bottom:34px}
-h1{font-size:25px;font-weight:600;line-height:1.25;margin-bottom:12px;text-wrap:balance}
-p{color:#b9c3d4}
-a{display:inline-block;margin-top:26px;padding:13px 24px;border-radius:12px;background:#e8ebef;color:#0a1220;font-weight:600;text-decoration:none}
-a:focus-visible{outline:2px solid #e8ebef;outline-offset:3px}
-[hidden]{display:none}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0a1220;color:#eef1f6;font:17px/1.5 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:26em;padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));text-align:center}
+.logo{height:32px;width:auto;margin-bottom:20px}
+.loc{display:block;width:auto;height:auto;max-width:min(48vw,170px);max-height:220px;margin:0 auto 18px;border-radius:10px}
+h1{font-size:25px;font-weight:600;line-height:1.25;margin-bottom:8px;text-wrap:balance}
+p{color:#b9c3d4;text-wrap:pretty}
+.box{margin-top:24px;padding:20px;border:1px solid #26334a;border-radius:18px;background:#101a2c}
+.box b{display:block;font-weight:600}
+.posti{display:flex;gap:6px;margin:14px 0 8px}
+.posti i{flex:1;height:8px;border-radius:9px;background:#2a3850}
+.posti .si{background:#e8ebef}
+.passo{display:flex;align-items:center;justify-content:center;gap:20px;margin:10px 0 4px}
+.passo output{min-width:1.5em;font-size:38px;font-weight:600;font-variant-numeric:tabular-nums}
+.passo button{width:52px;height:52px;border-radius:50%;border:1px solid #3a4a66;background:none;color:inherit;font:400 26px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+.passo button:disabled{opacity:.3;cursor:default}
+hr{border:0;border-top:1px solid #26334a;margin:18px 0}
+.vai,.wa{display:block;width:100%;margin-top:18px;padding:16px 20px;border:0;border-radius:14px;background:#e8ebef;color:#0a1220;font:600 17px/1.3 'Inter',system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.vai:disabled{opacity:.6;cursor:default}
+.altri{margin-top:14px;padding:10px;border:0;background:none;color:#eef1f6;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.nota{margin-top:18px;font-size:15px}
+.err{margin-top:14px;color:#ffc9a3}
+:focus-visible{outline:2px solid #e8ebef;outline-offset:3px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main aria-live="polite">
-<img src="/img/logo.webp" alt="Mòrk's Place Jazz &amp; Blues House">
-<h1 id="t">Ti portiamo al pagamento…</h1>
-<p id="p">Un attimo.</p>
-<a id="w" href="https://wa.me/393532248598" hidden>Scrivici su WhatsApp</a>
+<main>
+<img class="logo" src="/img/logo.webp" alt="Mòrk's Place Jazz &amp; Blues House" width="200" height="36">
+<img class="loc" id="loc" alt="" hidden>
+<div aria-live="polite"><h1 id="t">Un attimo…</h1><p id="p"></p></div>
+<div class="box" id="box" hidden>
+<b id="chi"></b>
+<div class="posti" id="posti" aria-hidden="true"></div>
+<p id="conto"></p>
+<button type="button" class="altri" id="altri" hidden>Paga altri biglietti</button>
+<div id="scegli">
+<hr>
+<div id="quanti" role="group" aria-labelledby="dq"><b id="dq">Quanti biglietti paghi?</b>
+<div class="passo"><button type="button" id="meno" aria-label="Un biglietto in meno">−</button><output id="n" aria-live="polite">1</output><button type="button" id="piu" aria-label="Un biglietto in più">+</button></div></div>
+<button type="button" class="vai" id="vai"></button>
+<p class="err" id="err" role="alert" hidden></p>
+</div>
+</div>
+<p class="nota" id="nota" hidden></p>
+<a class="wa" id="wa" href="https://wa.me/393532248598" hidden>Scrivici su WhatsApp</a>
 <noscript><p>Per pagare serve JavaScript attivo. Scrivici su WhatsApp: 353 224 8598.</p></noscript>
 </main>
 <script>
 (function(){
+  var API="https://ioaifwmurjlgrkpmjaxi.supabase.co/functions/v1/paga",$=function(i){return document.getElementById(i)};
   var T={
-    pagato:["Il tuo posto è già pagato","Non devi fare altro. Porta con te la tessera ARCI: ti aspettiamo in Via Crova 11, Nizza Monferrato."],
-    scaduto:["Questo link è scaduto","Scrivici e te ne mandiamo uno nuovo."],
     assente:["Questo link non è valido","Controlla di averlo copiato tutto, oppure scrivici."],
-    errore:["Non riusciamo ad aprire il pagamento","Riprova tra poco, oppure scrivici."]
+    attesa:["Sei in lista d'attesa","Appena si libera il posto ti scriviamo, e da qui potrai pagare."],
+    passato:["Il pagamento online è chiuso","Per questo concerto non si può più pagare da qui."],
+    prezzo:["Il pagamento non è ancora aperto","Riprova più avanti, oppure scrivici."],
+    errore:["Non riusciamo ad aprire la pagina","Controlla la connessione e riprova, oppure scrivici."]
   };
-  function dico(k){var x=T[k]||T.errore;document.getElementById("t").textContent=x[0];document.getElementById("p").textContent=x[1];document.getElementById("w").hidden=k==="pagato"}
+  var E={pochi:"Nel frattempo qualcuno ha pagato: abbiamo aggiornato il conto.",occupato:"Qualcuno sta pagando in questo momento. Riprova tra un minuto.",troppi:"Troppi tentativi. Riprova tra un po', oppure scrivici.",spento:"Il pagamento online non è attivo. Scrivici su WhatsApp."};
   // dopo il codice alcune app aggiungono altro (fbclid e simili): si leggono solo i primi 8 caratteri
-  var m=/^\?([0-9a-z]{8})(?:$|[&=])/i.exec(location.search);
-  function apri(){
-    if(!m)return dico("assente");
-    fetch("https://ioaifwmurjlgrkpmjaxi.supabase.co/functions/v1/paga?c="+m[1].toLowerCase(),{credentials:"omit",cache:"no-store"})
-      .then(function(r){return r.json()})
-      .then(function(j){if(j.url&&j.url.indexOf("https://checkout.stripe.com/")===0)location.replace(j.url);else dico(j.stato)})
-      .catch(function(){dico("errore")});
+  var m=/^\?([0-9a-z]{8})(?:$|[&=])/i.exec(location.search),c=m&&m[1].toLowerCase(),fatto=/[?&]ok(?:&|=|$)/.test(location.search),d=null,n=1,ev=null;
+  var eur=function(x){return (x/100).toLocaleString("it-IT",{minimumFractionDigits:x%100?2:0,maximumFractionDigits:2})+" €"};
+  function dico(k){var x=T[k]||T.errore;$("t").textContent=x[0];$("p").textContent=x[1];$("box").hidden=$("nota").hidden=true;$("wa").hidden=false}
+  function conta(){$("n").textContent=n;$("meno").disabled=n<=1;$("piu").disabled=n>=d.mancano;$("vai").textContent="Paga "+eur(n*d.prezzo_cent)}
+  function disegna(){
+    var q=new Date(d.data+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}),titolo=(ev&&ev.artista)||d.artista||"Concerto";
+    $("t").textContent=fatto?"Grazie, pagamento ricevuto":titolo;
+    $("p").textContent=(fatto?titolo+", ":"")+q+(ev&&ev.ora?", ore "+ev.ora:"");
+    if(ev&&/^img\/[\w\-.\/]+$/.test(ev.locandina_piccola||"")){var l=$("loc");l.src="/"+ev.locandina_piccola;l.alt="Locandina: "+titolo;l.hidden=false}
+    $("chi").textContent=d.nome+", "+(d.persone===1?"1 persona":"tavolo da "+d.persone);
+    var b=$("posti");b.textContent="";if(d.persone<=20)for(var i=0;i<d.persone;i++){var s=document.createElement("i");if(i<d.pagati)s.className="si";b.appendChild(s)}
+    $("conto").textContent=!d.mancano?(d.persone===1?"Il biglietto è pagato.":"Tutti i biglietti sono pagati."):d.pagati?(d.pagati===1?"1 biglietto pagato, ":d.pagati+" biglietti pagati, ")+(d.mancano===1?"ne manca 1.":"ne mancano "+d.mancano+"."):eur(d.prezzo_cent)+(d.persone===1?" il biglietto.":" a biglietto. Ognuno può pagare il suo, oppure uno per tutti.");
+    if(fatto&&d.mancano)$("conto").textContent=d.pagati?$("conto").textContent+" Gli altri possono pagare dallo stesso link.":"Il conto si aggiorna tra qualche secondo.";
+    n=Math.max(1,Math.min(n,d.mancano));$("scegli").hidden=fatto||!d.mancano;$("altri").hidden=!fatto||!d.mancano||!d.pagati; // appena pagato niente pulsante, per non far pagare due volte
+    $("quanti").hidden=d.mancano<2;conta();
+    $("nota").textContent="L'ingresso è riservato ai soci: portate la tessera ARCI. Chi non ce l'ha la fa al locale la sera stessa, in contanti.";$("nota").hidden=false;
+    $("box").hidden=false;$("wa").hidden=true;
   }
-  apri();
-  // tornando indietro da Stripe il telefono può riproporre la pagina ferma: si ricontrolla
-  addEventListener("pageshow",function(e){if(e.persisted)apri()});
+  function leggi(){return fetch(API+"?c="+c,{credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.stato!=="ok"){d=null;dico(j.stato);return false}d=j;return true})}
+  function evento(){return fetch("/data/concerti.json").then(function(r){return r.json()}).then(function(j){ev=j.filter(function(x){return x.data===d.data})[0]||null}).catch(function(){})}
+  function sbaglio(k){$("err").textContent=E[k]||"Non riusciamo ad aprire il pagamento. Riprova, oppure scrivici su WhatsApp.";$("err").hidden=false;$("wa").hidden=k==="pochi"||k==="occupato"}
+  $("meno").onclick=function(){n--;conta()};$("piu").onclick=function(){n++;conta()};
+  $("altri").onclick=function(){fatto=false;disegna()};
+  $("vai").onclick=function(){
+    var v=$("vai");v.disabled=true;v.textContent="Apro il pagamento…";$("err").hidden=true;
+    fetch(API,{method:"POST",credentials:"omit",headers:{"content-type":"application/json"},body:JSON.stringify({c:c,n:n})}).then(function(r){return r.json()}).then(function(j){
+      if(j.url&&j.url.indexOf("https://checkout.stripe.com/")===0){location.href=j.url;return}
+      v.disabled=false;conta();
+      if(j.errore==="pochi")leggi().then(function(ok){if(ok){disegna();if(d.mancano)sbaglio("pochi")}}).catch(function(){sbaglio()});else sbaglio(j.errore);
+    }).catch(function(){v.disabled=false;conta();sbaglio()});
+  };
+  function parti(){
+    if(!c)return dico("assente");
+    leggi().then(function(ok){if(!ok)return;return evento().then(function(){
+      disegna();
+      if(fatto&&history.replaceState)history.replaceState(null,"","?"+c); // chi copia l'indirizzo da qui manda il link pulito
+      // appena pagato, l'avviso di Stripe può arrivare qualche secondo dopo: si rilegge il conto
+      if(fatto){var g=0,t=setInterval(function(){if(++g>5)clearInterval(t);leggi().then(function(ok){if(ok)disegna()}).catch(function(){})},3000)}
+    })}).catch(function(){dico("errore")});
+  }
+  parti();
+  // tornando indietro da Stripe il telefono può riproporre la pagina ferma: si rilegge il conto
+  addEventListener("pageshow",function(e){if(e.persisted){$("vai").disabled=false;parti()}});
 })();
 </script>
 </body>
