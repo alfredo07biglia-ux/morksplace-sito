@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Il tuo biglietto · Mòrk's Place</title>
+<meta name="theme-color" content="#0A1220">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Mòrk's Place">
+<meta property="og:title" content="Il tuo biglietto · Mòrk's Place">
+<meta property="og:description" content="Conferma il tuo posto al concerto. Via Crova 11, Nizza Monferrato.">
+<meta property="og:image" content="https://morksplace.it/img/og-palco.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Link corto dei biglietti: morksplace.it/p/?codice porta alla pagina di pagamento di quella prenotazione. Pagina nascosta: non va in sitemap né nei menu. -->
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0a1220;color:#eef1f6;font:17px/1.55 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:30em;padding:32px 24px;text-align:center}
+img{height:42px;width:auto;margin-bottom:34px}
+h1{font-size:25px;font-weight:600;line-height:1.25;margin-bottom:12px;text-wrap:balance}
+p{color:#b9c3d4}
+a{display:inline-block;margin-top:26px;padding:13px 24px;border-radius:12px;background:#e8ebef;color:#0a1220;font-weight:600;text-decoration:none}
+a:focus-visible{outline:2px solid #e8ebef;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main aria-live="polite">
+<img src="/img/logo.webp" alt="Mòrk's Place Jazz &amp; Blues House">
+<h1 id="t">Ti portiamo al pagamento…</h1>
+<p id="p">Un attimo.</p>
+<a id="w" href="https://wa.me/393532248598" hidden>Scrivici su WhatsApp</a>
+<noscript><p>Per pagare serve JavaScript attivo. Scrivici su WhatsApp: 353 224 8598.</p></noscript>
+</main>
+<script>
+(function(){
+  var T={
+    pagato:["Il tuo posto è già pagato","Non devi fare altro. Porta con te la tessera ARCI: ti aspettiamo in Via Crova 11, Nizza Monferrato."],
+    scaduto:["Questo link è scaduto","Scrivici e te ne mandiamo uno nuovo."],
+    assente:["Questo link non è valido","Controlla di averlo copiato tutto, oppure scrivici."],
+    errore:["Non riusciamo ad aprire il pagamento","Riprova tra poco, oppure scrivici."]
+  };
+  function dico(k){var x=T[k]||T.errore;document.getElementById("t").textContent=x[0];document.getElementById("p").textContent=x[1];document.getElementById("w").hidden=k==="pagato"}
+  // dopo il codice alcune app aggiungono altro (fbclid e simili): si leggono solo i primi 8 caratteri
+  var m=/^\?([0-9a-z]{8})(?:$|[&=])/i.exec(location.search);
+  function apri(){
+    if(!m)return dico("assente");
+    fetch("https://ioaifwmurjlgrkpmjaxi.supabase.co/functions/v1/paga?c="+m[1].toLowerCase(),{credentials:"omit",cache:"no-store"})
+      .then(function(r){return r.json()})
+      .then(function(j){if(j.url&&j.url.indexOf("https://checkout.stripe.com/")===0)location.replace(j.url);else dico(j.stato)})
+      .catch(function(){dico("errore")});
+  }
+  apri();
+  // tornando indietro da Stripe il telefono può riproporre la pagina ferma: si ricontrolla
+  addEventListener("pageshow",function(e){if(e.persisted)apri()});
+})();
+</script>
+</body>
+</html>
